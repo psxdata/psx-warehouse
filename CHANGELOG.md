@@ -11,6 +11,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Artifact Registry `dockerhub` cache now keeps 2 digests per image and deletes the rest after 7 days (was 5 and 90 days). It had grown to 1.8 GB, past the 0.5 GB free storage.
 - Require psxdata 1.5.0 (GitHub release archive). Its new `badge`/`ex_flag` columns on the screener and index constituents aren't loaded (fixed schemas).
 
 ### Changed

@@ -19,20 +19,22 @@ resource "google_artifact_registry_repository" "dockerhub" {
     }
   }
 
-  # Keep the last few cached digests (rollback targets) and drop the rest after
-  # 90 days. An evicted digest is fetched from Docker Hub again on next use.
+  # Keep the two newest cached digests per image (the live one and a rollback
+  # target) and drop the rest after 7 days. Storage over 0.5 GB is billed, and
+  # every deploy caches a new ~200-300 MB digest. An evicted digest is fetched
+  # from Docker Hub again on next use.
   cleanup_policies {
     id     = "keep-recent"
     action = "KEEP"
     most_recent_versions {
-      keep_count = 5
+      keep_count = 2
     }
   }
   cleanup_policies {
     id     = "delete-old"
     action = "DELETE"
     condition {
-      older_than = "7776000s"
+      older_than = "604800s"
     }
   }
 
