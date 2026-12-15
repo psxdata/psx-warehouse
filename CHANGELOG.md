@@ -11,6 +11,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- Artifact Registry `dockerhub` cache now holds only the live image of each package (keep 2 versions: index + manifest) and deletes the rest after 1 day (was 5 versions and 90 days); Docker Hub keeps every build. It had grown to 1.8 GB, past the 0.5 GB free storage.
 - Require psxdata 1.5.0 (GitHub release archive). Its new `badge`/`ex_flag` columns on the screener and index constituents aren't loaded (fixed schemas).
 
 ### Changed
