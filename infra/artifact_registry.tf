@@ -19,10 +19,11 @@ resource "google_artifact_registry_repository" "dockerhub" {
     }
   }
 
-  # Keep the two newest cached digests per image (the live one and a rollback
-  # target) and drop the rest after 7 days. Storage over 0.5 GB is billed, and
-  # every deploy caches a new ~200-300 MB digest. An evicted digest is fetched
-  # from Docker Hub again on next use.
+  # Cache only the live image of each package: a multi-arch image is two
+  # versions (index + platform manifest), so keep 2, and drop everything else
+  # after a day. Both live images together sit right at the 0.5 GB of free
+  # storage, so any older digest makes the bill non-zero. Docker Hub keeps every
+  # build; a rollback digest is fetched from there again on first use.
   cleanup_policies {
     id     = "keep-recent"
     action = "KEEP"
@@ -34,7 +35,7 @@ resource "google_artifact_registry_repository" "dockerhub" {
     id     = "delete-old"
     action = "DELETE"
     condition {
-      older_than = "604800s"
+      older_than = "86400s"
     }
   }
 
