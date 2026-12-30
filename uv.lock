@@ -2187,7 +2187,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0" },
     { name = "numpy", specifier = "<2.5" },
     { name = "pandas", specifier = ">=2.0,<4.0" },
-    { name = "psxdata", url = "https://github.com/psxdata/psxdata/archive/refs/tags/v1.5.0.zip" },
+    { name = "psxdata", specifier = ">=1.5.0" },
     { name = "pyarrow", specifier = ">=14.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=4" },
@@ -2198,7 +2198,7 @@ provides-extras = ["dev", "dbt"]
 [[package]]
 name = "psxdata"
 version = "1.5.0"
-source = { url = "https://github.com/psxdata/psxdata/archive/refs/tags/v1.5.0.zip" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "diskcache" },
@@ -2211,34 +2211,10 @@ dependencies = [
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { hash = "sha256:729d489161f97d6019108ba8bfb9063f0a4df3b700dd376cb5adea702cfb7efc" }
-
-[package.metadata]
-requires-dist = [
-    { name = "beautifulsoup4", specifier = ">=4.11" },
-    { name = "diskcache", specifier = ">=5.4" },
-    { name = "httpx", specifier = ">=0.24" },
-    { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.24" },
-    { name = "lxml", specifier = ">=4.9" },
-    { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.5" },
-    { name = "mkdocstrings", extras = ["python"], marker = "extra == 'docs'", specifier = ">=0.25" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0" },
-    { name = "pandas", specifier = ">=2.0" },
-    { name = "pyarrow", specifier = ">=14.0" },
-    { name = "pydantic", specifier = ">=2.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'" },
-    { name = "pytest-cov", marker = "extra == 'dev'" },
-    { name = "pytest-timeout", marker = "extra == 'dev'", specifier = ">=2.1" },
-    { name = "python-dateutil", specifier = ">=2.8" },
-    { name = "requests", specifier = ">=2.28" },
-    { name = "requests", extras = ["socks"], marker = "extra == 'socks'", specifier = ">=2.28" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
-    { name = "tqdm", specifier = ">=4.64" },
-    { name = "types-python-dateutil", marker = "extra == 'dev'", specifier = ">=2.8" },
-    { name = "types-requests", marker = "extra == 'dev'", specifier = ">=2.28" },
+sdist = { url = "https://files.pythonhosted.org/packages/8c/d9/484420ea747e0d4f8b5bb3792a60e3aca164c8ad657fe04e9a9370fedd81/psxdata-1.5.0.tar.gz", hash = "sha256:0e9f9e78f5067f924fa4d4a2234e7d8dce58e8ddc6ced4e5a055ac554da2e5fc", size = 39905, upload-time = "2026-12-30T14:32:05.971Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c3/0c/2017096ef586b9b4858911b6573438160f2512995fad57be8d01787183a6/psxdata-1.5.0-py3-none-any.whl", hash = "sha256:24b94a309c1013670f12d82ae0483ac53ac50baa18721060a1f28f79e6b58701", size = 46588, upload-time = "2026-12-30T14:32:04.609Z" },
 ]
-provides-extras = ["socks", "dev", "docs"]
 
 [[package]]
 name = "pyarrow"
